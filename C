@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+int main() {
+    char operador;
+    double num1, num2, resultado;
+
+    // Menu de opções
+    printf("Escolha a operacao (+, -, *, /): ");
+    scanf("%c", &operador);
+
+    printf("Digite dois numeros: ");
+    scanf("%lf %lf", &num1, &num2);
+
+    switch(operador) {
+        case '+':
+            resultado = num1 + num2;
+            printf("%.2lf + %.2lf = %.2lf\n", num1, num2, resultado);
+            break;
+        case '-':
+            resultado = num1 - num2;
+            printf("%.2lf - %.2lf = %.2lf\n", num1, num2, resultado);
+            break;
+        case '*':
+            resultado = num1 * num2;
+            printf("%.2lf * %.2lf = %.2lf\n", num1, num2, resultado);
+            break;
+        case '/':
+            if(num2 != 0) {
+                resultado = num1 / num2;
+                printf("%.2lf / %.2lf = %.2lf\n", num1, num2, resultado);
+            } else {
+                printf("Erro! Divisao por zero.\n");
+            }
+            break;
+        default:
+            printf("Operador invalido!\n");
+    }
+
+    return 0;
+}
